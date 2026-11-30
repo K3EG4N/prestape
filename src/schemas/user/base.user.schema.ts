@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { MIN_PASSWORD_LENGTH } from "@/constants/me";
 
 export const baseUserFields = {
   email: z
@@ -11,11 +12,13 @@ export const baseUserFields = {
   password: z
     .string()
     .min(1, { error: "La contraseña es obligatoria" })
-    .min(6, { error: "La contraseña debe tener al menos 6 caracteres" }),
+    .min(MIN_PASSWORD_LENGTH, {
+      error: `La contraseña debe tener al menos ${MIN_PASSWORD_LENGTH} caracteres`,
+    })
+    .max(72, { error: "La contraseña no puede superar los 72 caracteres" }),
   confirmPassword: z
     .string()
-    .min(1, { error: "La contraseña es obligatoria" })
-    .min(6, { error: "La contraseña debe tener al menos 6 caracteres" }),
+    .min(1, { error: "La confirmación de contraseña es obligatoria" }),
   role: z.number({ error: "Seleccione un rol" }),
 };
 
