@@ -2,7 +2,9 @@ import { Button, Flex, Form } from "antd";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { FormInput } from "@/components/form/FormInput";
+import { useAuthContext } from "@/context/useAuthContext";
 import { useChangePassword } from "@/hooks/me/useChangePassword";
+import { SuspendedNotice } from "./SuspendedNotice";
 import { CHANGE_PASSWORD_DEFAULT_VALUES } from "@/constants/me";
 import {
   changePasswordSchema,
@@ -11,6 +13,8 @@ import {
 import type { IAccountSectionProps } from "@/interfaces/IAccount";
 
 export const SecuritySection = ({ onClose }: IAccountSectionProps) => {
+  const { profile } = useAuthContext();
+  const suspended = profile?.status === "SUSPENDED";
   const { changePassword, loading } = useChangePassword();
   const {
     control,
@@ -29,7 +33,8 @@ export const SecuritySection = ({ onClose }: IAccountSectionProps) => {
 
   return (
     <>
-      <Form id="change-password-form" onFinish={submit}>
+      {suspended && <SuspendedNotice />}
+      <Form id="change-password-form" onFinish={submit} disabled={suspended}>
         <FormInput
           name="currentPassword"
           control={control}
@@ -65,7 +70,7 @@ export const SecuritySection = ({ onClose }: IAccountSectionProps) => {
         <Button
           type="primary"
           onClick={submit}
-          disabled={!isDirty}
+          disabled={suspended || !isDirty}
           loading={loading}
         >
           Actualizar contraseña

@@ -4,7 +4,9 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { FormInput } from "@/components/form/FormInput";
 import { Field } from "@/components/ui/Field";
+import { useAuthContext } from "@/context/useAuthContext";
 import { useMyProfile } from "@/hooks/me/useMyProfile";
+import { SuspendedNotice } from "./SuspendedNotice";
 import { useUpdateProfile } from "@/hooks/me/useUpdateProfile";
 import { PROFILE_DEFAULT_VALUES } from "@/constants/me";
 import { profileSchema, type ProfileSchema } from "@/schemas/me/profile.schema";
@@ -20,6 +22,8 @@ const toProfileFormValues = (person: IPersonSummary): ProfileSchema => ({
 });
 
 export const PersonalInfoSection = ({ onClose }: IAccountSectionProps) => {
+  const { profile } = useAuthContext();
+  const suspended = profile?.status === "SUSPENDED";
   const { person, loading, reload } = useMyProfile();
   const { updateProfile, loading: saving } = useUpdateProfile();
   const {
@@ -55,7 +59,8 @@ export const PersonalInfoSection = ({ onClose }: IAccountSectionProps) => {
 
   return (
     <>
-      <Form id="personal-info-form" onFinish={submit}>
+      {suspended && <SuspendedNotice />}
+      <Form id="personal-info-form" onFinish={submit} disabled={suspended}>
         <Field label="DNI">
           <Input
             value={person.documentNumber}
@@ -121,7 +126,7 @@ export const PersonalInfoSection = ({ onClose }: IAccountSectionProps) => {
         <Button
           type="primary"
           onClick={submit}
-          disabled={!isDirty}
+          disabled={suspended || !isDirty}
           loading={saving}
         >
           Guardar cambios
