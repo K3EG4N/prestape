@@ -19,3 +19,5 @@ export interface ICreatePersonRequest {
 }
 
 export type IUpdatePersonRequest = ICreatePersonRequest;
+
+export type IUpdateProfileRequest = Omit<ICreatePersonRequest, "documentNumber">;

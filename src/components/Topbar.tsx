@@ -4,6 +4,8 @@ import { ThemeSwitch } from "./ThemeSwitch";
 import { useAuthContext } from "@/context/useAuthContext";
 import { capitalize, getInitials } from "@/utils/string";
 import { getIcon } from "@/utils/getIcon";
+import { useState } from "react";
+import { AccountModal } from "./account/AccountModal";
 import type { MenuProps } from "antd";
 
 const MenuLabel = ({ text }: { text: string }) => (
@@ -14,17 +16,14 @@ const MenuLabel = ({ text }: { text: string }) => (
 
 export const Topbar = () => {
   const { profile, signOut } = useAuthContext();
+  const [accountOpen, setAccountOpen] = useState(false);
 
   const items: MenuProps["items"] = [
     {
       key: "account",
       icon: getIcon("user"),
       label: <MenuLabel text="Mi cuenta" />,
-    },
-    {
-      key: "profile",
-      icon: getIcon("idcard"),
-      label: <MenuLabel text="Perfil" />,
+      onClick: () => setAccountOpen(true),
     },
     { type: "divider" },
     {
@@ -82,6 +81,11 @@ export const Topbar = () => {
           <DownOutlined className="text-[10px] text-stone-400" />
         </section>
       </Dropdown>
+
+      <AccountModal
+        open={accountOpen}
+        onClose={() => setAccountOpen(false)}
+      />
     </header>
   );
 };

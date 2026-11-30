@@ -19,4 +19,5 @@ export interface IUserProfile {
   profileCompleted: boolean;
   roles: IUserProfileRole[];
   person: IUserProfilePerson | null;
+  createdAt: string;
 }
