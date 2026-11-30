@@ -75,6 +75,7 @@ export const CategoryPage = () => {
       <CreateCategoryModal
         open={openCreateModal}
         onClose={() => setOpenCreateModal(false)}
+        reload={reload}
       />
 
       <EditCategoryModal

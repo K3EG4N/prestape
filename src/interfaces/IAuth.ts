@@ -16,6 +16,12 @@ export interface IRegisterRequest {
   confirmPassword: string;
 }
 
+export interface IChangePasswordRequest {
+  currentPassword: string;
+  newPassword: string;
+  confirmPassword: string;
+}
+
 export interface IRegisterResponse {
   token: string;
 }

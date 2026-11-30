@@ -22,10 +22,12 @@ export interface ICategoryOption {
   description: string | null;
 }
 
-export interface IUpdateCategoryRequest {
+export interface ICreateCategoryRequest {
   name: string;
   description?: string;
 }
+
+export type IUpdateCategoryRequest = ICreateCategoryRequest;
 
 export interface ICategoryRowHandlers {
   onEdit: (category: ICategory) => void;

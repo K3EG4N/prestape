@@ -8,6 +8,7 @@ import { getSection } from "@/utils/routes";
 import { hasAnyRole } from "@/utils/auth";
 import { useAuthContext } from "@/context/useAuthContext";
 import { ADMIN_ROLE, SUPERVISOR_ROLE } from "@/constants/roles";
+import { LOANS_PATH } from "@/constants/routes";
 
 const SETTINGS_URL = "/settings";
 
@@ -29,7 +30,7 @@ export const Sidebar = () => {
           draggable={false}
           alt="Logo"
           className="size-9.5 cursor-pointer"
-          onClick={() => navigate("/")}
+          onClick={() => navigate(LOANS_PATH)}
         />
         <Divider size="small" className="border-stone-300!" />
 

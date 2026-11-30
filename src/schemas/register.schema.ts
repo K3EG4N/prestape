@@ -1,4 +1,6 @@
 import { z } from "zod";
+import { MIN_PASSWORD_LENGTH } from "@/constants/me";
+import { passwordsMatch } from "./user/base.user.schema";
 
 export const registerschema = z.object({
   type: z.enum(["student", "teacher"], {
@@ -11,13 +13,13 @@ export const registerschema = z.object({
   password: z
     .string()
     .min(1, { error: "La contraseña es obligatoria" })
-    .min(6, { error: "La contraseña debe ser de 6 caracteres" }),
+    .min(MIN_PASSWORD_LENGTH, {
+      error: `La contraseña debe tener al menos ${MIN_PASSWORD_LENGTH} caracteres`,
+    })
+    .max(72, { error: "La contraseña no puede superar los 72 caracteres" }),
   confirmPassword: z
     .string()
-    .min(1, { error: "La confirmación de contraseña es obligatoria" })
-    .min(6, {
-      error: "La confirmación debe ser de 6 caracteres",
-    }),
-});
+    .min(1, { error: "La confirmación de contraseña es obligatoria" }),
+}).superRefine(passwordsMatch);
 
 export type RegisterSchema = z.infer<typeof registerschema>;
