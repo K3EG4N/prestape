@@ -8,6 +8,7 @@ import type {
 import type {
   ICategory,
   ICategoryOption,
+  ICreateCategoryRequest,
   IUpdateCategoryRequest,
 } from "@/interfaces/ICatalog";
 
@@ -27,6 +28,14 @@ const list = async (request: IBaseListRequest, signal?: AbortSignal) => {
 const options = async () => {
   const response = await httpClient.get<IApiResponse<ICategoryOption[]>>(
     "/equipment-categories/options",
+  );
+  return response.data;
+};
+
+const create = async (request: ICreateCategoryRequest) => {
+  const response = await httpClient.post<IApiResponse>(
+    "/equipment-categories",
+    request,
   );
   return response.data;
 };
@@ -63,6 +72,7 @@ export const CategoryService = {
   list,
   options,
   exportExcel,
+  create,
   update,
   remove,
 };
